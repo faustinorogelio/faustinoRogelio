@@ -1,0 +1,199 @@
+{
+  "metadatos_sistema": {
+    "nombre_proyecto": "Evaluador Pedagógico de Escritura Académica",
+    "version": "1.0",
+    "proposito": "Base de conocimiento estructurada para evaluación, retroalimentación socrática y generación de quizzes según fuentes académicas oficiales.",
+    "fuentes_consultadas": [
+      {
+        "institucion": "Universidad Autónoma Metropolitana (UAM)",
+        "documento": "Manual de redacción de escritos académicos / Guía de ortografía y redacción",
+        "url": "http://www.uam.mx/difusion/casadelalibertad/manual_redaccion.pdf"
+      },
+      {
+        "institucion": "Universidad Nacional Autónoma de México (UNAM)",
+        "documento": "Guía para la elaboración del protocolo e informe final de investigación / Gramática de la lengua",
+        "url": "http://www.unam.mx/manuales/guia_protocolo_informe.pdf"
+      },
+      {
+        "institucion": "Católica del Norte Fundación Universitaria",
+        "documento": "Manual de redacción académica e investigativa",
+        "url": "https://perio.unlp.edu.ar/catedras/wp-content/uploads/sites/35/2020/03/manual-de-redaccion-academica-capitulo-1.pdf"
+      },
+      {
+        "institucion": "Secretaría de Educación Media Superior (SEMS / COSAC)",
+        "documento": "Guía para la elaboración de protocolos de investigación 2022",
+        "url": "https://cosac.sems.gob.mx/Investigacion/Prog_Innov_Inves2022/guia_protocolo2022.pdf"
+      },
+      {
+        "institucion": "Pontificia Universidad Javeriana / CODES",
+        "documento": "Manual para la Elaboración de Textos Académicos",
+        "url": "https://iedestrella.milaulas.com/pluginfile.php/7429/mod_resource/content/1/MANUAL%20ELABORACION%20TEXTOS%20ACADEMICOS.pdf"
+      },
+      {
+        "institucion": "Real Academia Española (RAE) / ASALE",
+        "documento": "Ortografía de la lengua española / Ortografía básica (2010)",
+        "url": "https://www.rae.es/obras-academicas/ortografia/ortografia-2010"
+      },
+      {
+        "institucion": "Instituto Tecnológico y de Estudios Superiores de Monterrey (ITESM)",
+        "documento": "Manual de ortografía y redacción para trabajos académicos",
+        "url": "https://repositorio.tec.mx"
+      },
+      {
+        "institucion": "Revista Latinoamericana de Calidad Educativa ISSN.",
+        "documento": "Incidencia del uso de chatbots con IA en la retroalimentación personalizada de la escritura académica",
+        "url": "https://alumnieditora.com/index.php/ojs/es/article/download/917/1708/5098"
+      }
+    ]
+  },
+
+  "tipos_de_texto_academico": {
+    "ensayo": {
+      "descripcion": "Texto argumentativo donde el autor analiza, evalúa o interpreta un tema con postura crítica.",
+      "estructura_requerida": ["Introducción con tesis explícita", "Cuerpo argumentativo", "Conclusión"],
+      "registro": "Formal, persuasivo, fundamentado en literatura existente.",
+      "rasgos_a_evaluar": [
+        "Presencia de postura o hipótesis clara.",
+        "Uso de conectores de contraste y consecuencia.",
+        "Ausencia de opiniones sin respaldo documental."
+      ]
+    },
+    "articulo_cientifico_investigacion": {
+      "descripcion": "Informe formal sobre resultados originales de investigación teórica o empírica.",
+      "estructura_requerida": ["Resumen/Abstract", "Introducción", "Metodología", "Resultados", "Discusión/Conclusiones", "Referencias"],
+      "registro": "Impersonal, altamente técnico, preciso y objetivo.",
+      "rasgos_a_evaluar": [
+        "Uso de voz impersonal o pasiva refleja ('se analizó', 'se observó').",
+        "Claridad metódica sin ambigüedades.",
+        "Uso estricto del léxico disciplinar."
+      ]
+    },
+    "monografia": {
+      "descripcion": "Estudio exhaustivo y descriptivo sobre un tema específico recopilando diversas fuentes.",
+      "estructura_requerida": ["Introducción", "Desarrollo temático en capítulos/secciones", "Conclusiones", "Bibliografía"],
+      "registro": "Informativo, explicativo y sistemático.",
+      "rasgos_a_evaluar": [
+        "Organización lógica por subtítulos.",
+        "Profundidad de la revisión documental.",
+        "Neutralidad descriptiva."
+      ]
+    },
+    "resena_academica": {
+      "descripcion": "Evaluación crítica y sintética de una obra académica o científica reciente.",
+      "estructura_requerida": ["Ficha técnica/contexto de la obra", "Resumen del contenido", "Valoración crítica", "Conclusión"],
+      "registro": "Analítico, sobrio y fundamentado.",
+      "rasgos_a_evaluar": [
+        "Equilibrio entre resumen descriptivo y juicio crítico.",
+        "Argumentación de la crítica basada en criterios disciplinares."
+      ]
+    },
+    "protocolo_investigacion": {
+      "descripcion": "Documento de planificación previa que justifica y detalla cómo se ejecutará una investigación.",
+      "estructura_requerida": ["Planteamiento del problema", "Justificación", "Objetivos (General y Específicos)", "Marco Teórico", "Metodología", "Cronograma"],
+      "registro": "Directo, prospectivo (uso de tiempo futuro en actividades), delimitado.",
+      "rasgos_a_evaluar": [
+        "Objetivos formulados con verbos en infinitivo medibles.",
+        "Coherencia estricta entre problema, objetivos y metodología."
+      ]
+    },
+    "informe_investigacion_tesis": {
+      "descripcion": "Exposición escrita de los resultados finales de un trabajo de grado o proyecto investigativo.",
+      "estructura_requerida": ["Portada/Agradecimientos", "Índice", "Introducción", "Marco Teórico", "Metodología", "Análisis de Resultados", "Conclusiones", "Bibliografía"],
+      "registro": "Formal, riguroso, exhaustivo.",
+      "rasgos_a_evaluar": [
+        "Sustento riguroso de cada afirmación.",
+        "Uso sistemático del sistema de citas seleccionado."
+      ]
+    }
+  },
+
+  "atributos_escritura_academica": {
+    "coherencia": {
+      "definición": "Propiedad del texto que permite percibirlo como una unidad lógica de sentido.",
+      "indicadores_evaluacion": [
+        "Continuidad temática entre párrafos.",
+        "No contradicción entre afirmaciones.",
+        "Relación lógica entre la idea principal del párrafo y los detalles secundarios."
+      ]
+    },
+    "cohesion": {
+      "definición": "Mecanismo gramatical y léxico que vincula oraciones y párrafos entre sí.",
+      "indicadores_evaluacion": [
+        "Uso adecuado de conectores lógicos (causales, adversativos, consecutivos).",
+        "Manejo de la anáfora y sustitución léxica para evitar repeticiones innecesarias."
+      ]
+    },
+    "claridad_y_precision": {
+      "definición": "Expresión directa e inequívoca del pensamiento sin ambigüedades.",
+      "indicadores_evaluacion": [
+        "Sustitución de palabras comodín ('cosa', 'hacer', 'tema', 'bueno') por términos específicos.",
+        "Oraciones de longitud moderada (evitar cláusulas de más de 35 palabras)."
+      ]
+    },
+    "objetividad_y_registro": {
+      "definición": "Mantenimiento del tono formal y neutral propio del ámbito académico.",
+      "indicadores_evaluacion": [
+        "Eliminación de la 1.ª persona del singular ('yo creo', 'opino') salvo en ensayos ensayísticos expresos.",
+        "Ausencia de coloquialismos, modismos o adjetivación emotiva ('espectacular', 'pésimo')."
+      ]
+    }
+  },
+
+  "normativa_gramatical_y_ortografica": {
+    "ortografia_y_acentuacion": {
+      "reglas_prioritarias": [
+        "Acentuación diacrítica según norma RAE 2010.",
+        "Correcto uso de mayúsculas en nombres propios, títulos e instituciones.",
+        "Puntuación en incisos y subordinadas (uso de comas parentéticas)."
+      ]
+    },
+    "vicios_redaccion_a_corregir": {
+      "pleonasmos_frecuentes": ["conclusión final", "resumen breve", "avanzar hacia adelante", "hipótesis previa"],
+      "queismo_dequeismo": "Verificación estricta de construcciones con verbo + 'de que' vs. 'que'.",
+      "pobreza_lexica": "Detección de repeticiones continuas de la misma palabra dentro del mismo párrafo."
+    }
+  },
+
+  "estilos_citacion": {
+    "APA": {
+      "contexto_uso": "Ciencias Sociales, Psicología, Educación.",
+      "formato_cita_en_texto": "(Autor, Año) o Autor (Año)",
+      "regla_clave": "Énfasis en autoría y fecha. Lista de referencias al final en orden alfabético con sangría francesa."
+    },
+    "Chicago": {
+      "contexto_uso": "Humanidades, Historia, Literatura, Arte.",
+      "formato_cita_en_texto": "Notas al pie de página (Estilo Notas y Bibliografía) o (Autor Año, página).",
+      "regla_clave": "Permite el uso extendido de notas a pie de página para explicaciones y fuentes completas."
+    },
+    "IEEE": {
+      "contexto_uso": "Ingeniería, Informática, Telecomunicaciones.",
+      "formato_cita_en_texto": "Números entre corchetes rectos: [1], [2-4].",
+      "regla_clave": "Las referencias se ordenan numéricamente según su aparición en el texto."
+    },
+    "Vancouver": {
+      "contexto_uso": "Medicina, Biología, Ciencias de la Salud.",
+      "formato_cita_en_texto": "Número superíndice o parentético correlativo.",
+      "regla_clave": "Referencias numéricas según aparición. Títulos de revistas en abreviaturas oficiales."
+    }
+  },
+
+  "estrategia_pedagogica_y_retroalimentacion": {
+    "modelo_feedback": "Pedagogía Socrática basada en la Metacognición (Alumni Editora).",
+    "capas_evaluacion": [
+      "Capa 1: Corrección formal (Ortografía, acentuación y puntuación).",
+      "Capa 2: Estilo y registro académico (Léxico, objetividad, concisión).",
+      "Capa 3: Estructura y citación (Tipo de texto, normas de cita, conectores)."
+    ],
+    "esquema_quiz_generado": {
+      "tipo_preguntas": "Opción múltiple y reescritura de fragmentos.",
+      "regla_generacion": "El quiz debe construirse EXCLUSIVAMENTE utilizando los errores detectados en el texto analizado del usuario.",
+      "estructura_pregunta": {
+        "pregunta": "Pregunta conceptual o sobre la regla.",
+        "fragmento_original": "El error cometido por el usuario.",
+        "opciones": ["Opción A", "Opción B", "Opción C"],
+        "respuesta_correcta": "Opción X",
+        "explicacion_pedagogica": "Justificación basada en el manual de referencia."
+      }
+    }
+  }
+}

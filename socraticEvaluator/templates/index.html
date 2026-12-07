@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluador Académico - Ing. en Sistemas</title>
+    <style>
+        :root {
+            --primary: #1e293b; --secondary: #2563eb; --bg: #f8fafc;
+            --card-bg: #ffffff; --text: #334155; --success: #16a34a; --warning: #f59e0b; --error: #dc2626;
+        }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 950px; margin: 0 auto; }
+        h1 { color: var(--primary); text-align: center; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #64748b; margin-bottom: 30px; font-style: italic; }
+        
+        textarea {
+            width: 100%; height: 200px; padding: 15px; border: 2px solid #cbd5e1; border-radius: 8px;
+            font-size: 16px; box-sizing: border-box; resize: vertical; transition: 0.3s;
+        }
+        textarea:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+        
+        button.btn-evaluar {
+            display: block; width: 100%; padding: 15px; margin-top: 15px; background-color: var(--primary);
+            color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer;
+        }
+        button.btn-evaluar:hover { background-color: var(--secondary); }
+        button:disabled { background-color: #94a3b8; cursor: not-allowed; }
+        
+        #loading { display: none; text-align: center; margin-top: 20px; font-weight: bold; color: var(--secondary); }
+        
+        /* Tarjetas de Secciones */
+        .card { background: var(--card-bg); padding: 25px; margin-top: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: none; }
+        .card h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        
+        /* Marcador de Puntuación (Dashboard) */
+        .marcador-container { display: flex; justify-content: space-around; align-items: center; text-align: center; padding: 10px 0; }
+        .metrica-titulo { font-size: 16px; color: #64748b; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; }
+        .metrica-valor { font-size: 56px; font-weight: bold; line-height: 1.1; }
+        
+        /* Cajas de Errores Detallados */
+        .error-box { background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid var(--error); padding: 15px; margin-bottom: 15px; border-radius: 6px; }
+        .error-box p { margin: 5px 0; }
+        .texto-mal { background-color: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; text-decoration: line-through; }
+        .texto-bien { background-color: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .etiqueta-capa { display: inline-block; background: #e2e8f0; font-size: 12px; padding: 3px 8px; border-radius: 12px; font-weight: bold; color: #475569; margin-bottom: 10px; }
+        
+        /* Contador de Repeticiones */
+        .contador-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; margin-top: 15px; }
+        .rep-box { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 15px; border-radius: 8px; text-align: center; }
+        .rep-palabra { font-size: 20px; font-weight: bold; color: var(--primary); display: block; }
+        .rep-cantidad { display: inline-block; background: var(--error); color: white; padding: 4px 10px; border-radius: 20px; font-size: 14px; font-weight: bold; margin: 10px 0; }
+        
+        /* Quiz */
+        .pregunta-container { background: #f8fafc; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+        .opcion-btn { display: block; width: 100%; text-align: left; padding: 14px; margin-bottom: 10px; background: white; border: 2px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-size: 16px; transition: 0.2s; }
+        .opcion-correcta { background: #dcfce7 !important; border-color: var(--success) !important; color: #166534 !important; font-weight: bold; }
+        .opcion-incorrecta { background: #fee2e2 !important; border-color: var(--error) !important; color: #991b1b !important; }
+        .explicacion { margin-top: 15px; padding: 15px; background: #fff; border-left: 5px solid var(--success); display: none; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Evaluador Pedagógico Interactivo - Socrático de textos académicos</h1>
+    <h2>Hecho por el equipo 1404, Fundamentos de investigacion ISC TECNM Morelia.</h2>
+    <p class="subtitle">Análisis de Precisión, Detección de Errores y Retroalimentación</p>
+
+    <textarea id="textoAcademico" placeholder="Ingresa el texto a evaluar aquí..."></textarea>
+    <button type="button" class="btn-evaluar" onclick="evaluarTexto()">Evaluar con Rigor Académico</button>
+
+    <div id="loading">Analizando precisión, sintaxis y estructura... Por favor espera.</div>
+
+    <!-- 0. Marcador de Puntuación -->
+    <div id="card-puntuacion" class="card" style="border-top: 5px solid #8b5cf6;">
+        <div class="marcador-container">
+            <div>
+                <div class="metrica-titulo">Precisión de Escritura</div>
+                <div id="score-porcentaje" class="metrica-valor">0%</div>
+            </div>
+            <div>
+                <div class="metrica-titulo">Total de Errores Hallados</div>
+                <div id="score-errores" class="metrica-valor" style="color: var(--error);">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Diagnóstico General -->
+    <div id="card-diagnostico" class="card" style="border-top: 5px solid #64748b;">
+        <h2>📝 Diagnóstico General y Fuentes</h2>
+        <p id="texto-diagnostico"></p>
+    </div>
+
+    <!-- 2. Lista de Errores Señalados -->
+    <div id="card-errores" class="card" style="border-top: 5px solid var(--error);">
+        <h2>🔍 Correcciones Señaladas</h2>
+        <div id="lista-errores"></div>
+    </div>
+
+    <!-- 3. Contador de Palabras Repetidas -->
+    <div id="card-repeticiones" class="card" style="border-top: 5px solid var(--warning);">
+        <h2>⚠️ Alerta de Pobreza Léxica</h2>
+        <p style="color: #64748b; margin-top: -5px;">Palabras que repites en exceso a lo largo de todo el texto:</p>
+        <div id="grid-repeticiones" class="contador-grid"></div>
+    </div>
+
+    <!-- 4. Quiz -->
+    <div id="card-quiz" class="card" style="border-top: 5px solid var(--secondary);">
+        <h2>🧠 Quiz de Reflexión</h2>
+        <div id="contenido-quiz"></div>
+    </div>
+</div>
+
+<script>
+    async function evaluarTexto() {
+        const texto = document.getElementById('textoAcademico').value;
+        if (!texto.trim()) { alert('El texto está vacío.'); return; }
+
+        document.querySelector('.btn-evaluar').disabled = true;
+        document.getElementById('loading').style.display = 'block';
+        document.querySelectorAll('.card').forEach(c => c.style.display = 'none');
+
+        try {
+            const respuesta = await fetch('/api/evaluar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ texto: texto })
+            });
+
+            const datos = await respuesta.json();
+
+            if (datos.error) {
+                alert(datos.error);
+            } else {
+                
+                // 0. Procesar Marcador de Puntuación
+                const numErrores = datos.errores_detectados ? datos.errores_detectados.length : 0;
+                const numRepeticiones = datos.analisis_repeticiones ? datos.analisis_repeticiones.length : 0;
+                const totalFallos = numErrores + numRepeticiones;
+                
+                document.getElementById('score-errores').innerText = totalFallos;
+                
+                const porcentaje = datos.precision_porcentaje || 100;
+                const scoreElement = document.getElementById('score-porcentaje');
+                scoreElement.innerText = porcentaje + '%';
+                
+                // Cambiar color del porcentaje según la calificación
+                if (porcentaje >= 90) { scoreElement.style.color = 'var(--success)'; } 
+                else if (porcentaje >= 70) { scoreElement.style.color = 'var(--warning)'; } 
+                else { scoreElement.style.color = 'var(--error)'; }
+                
+                document.getElementById('card-puntuacion').style.display = 'block';
+
+                // 1. Mostrar Diagnóstico
+                document.getElementById('texto-diagnostico').innerText = datos.diagnostico_general;
+                document.getElementById('card-diagnostico').style.display = 'block';
+
+                // 2. Mostrar Errores Detallados
+                const listaErrores = document.getElementById('lista-errores');
+                listaErrores.innerHTML = '';
+                if(numErrores > 0) {
+                    datos.errores_detectados.forEach(err => {
+                        listaErrores.innerHTML += `
+                            <div class="error-box">
+                                <span class="etiqueta-capa">${err.capa}</span>
+                                <p><strong>❌ Escribiste:</strong> <span class="texto-mal">${err.fragmento_original}</span></p>
+                                <p><strong>✅ Corrección:</strong> <span class="texto-bien">${err.correccion_sugerida}</span></p>
+                                <p style="margin-top: 10px; color: #475569;"><em>📖 Justificación: ${err.explicacion}</em></p>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('card-errores').style.display = 'block';
+                }
+
+                // 3. Mostrar Repeticiones (Contador)
+                const gridRepeticiones = document.getElementById('grid-repeticiones');
+                gridRepeticiones.innerHTML = '';
+                if(numRepeticiones > 0) {
+                    datos.analisis_repeticiones.forEach(rep => {
+                        gridRepeticiones.innerHTML += `
+                            <div class="rep-box">
+                                <span class="rep-palabra">"${rep.palabra}"</span>
+                                <span class="rep-cantidad">Se repite ${rep.cantidad} veces</span>
+                                <div style="font-size: 14px; color: #64748b; margin-top: 10px;"><strong>Sinónimos:</strong> ${rep.sugerencias}</div>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('card-repeticiones').style.display = 'block';
+                }
+
+                // 4. Mostrar Quiz
+                const contenidoQuiz = document.getElementById('contenido-quiz');
+                contenidoQuiz.innerHTML = '';
+                if(datos.quiz && datos.quiz.length > 0) {
+                    datos.quiz.forEach((q, qIndex) => {
+                        let div = document.createElement('div');
+                        div.className = 'pregunta-container';
+                        let html = `<p><strong>${qIndex + 1}. ${q.pregunta}</strong></p>`;
+                        if(q.fragmento_error) { html += `<p style="font-style: italic; color: #64748b;">"${q.fragmento_error}"</p>`; }
+                        
+                        q.opciones.forEach((opc, oIndex) => {
+                            html += `<button class="opcion-btn" onclick="verificarRespuesta(this, ${oIndex}, ${q.indice_correcto}, 'exp-${qIndex}')">${opc}</button>`;
+                        });
+                        html += `<div id="exp-${qIndex}" class="explicacion"><strong>Regla Académica:</strong> ${q.explicacion}</div>`;
+                        div.innerHTML = html;
+                        contenidoQuiz.appendChild(div);
+                    });
+                    document.getElementById('card-quiz').style.display = 'block';
+                }
+            }
+        } catch (error) {
+            alert('Error en la conexión con el servidor.');
+        } finally {
+            document.querySelector('.btn-evaluar').disabled = false;
+            document.getElementById('loading').style.display = 'none';
+        }
+    }
+
+    function verificarRespuesta(boton, indiceElegido, indiceCorrecto, idExplicacion) {
+        const contenedor = boton.parentElement;
+        const botones = contenedor.querySelectorAll('.opcion-btn');
+        botones.forEach(b => b.disabled = true);
+        
+        if (indiceElegido === indiceCorrecto) { boton.classList.add('opcion-correcta'); } 
+        else {
+            boton.classList.add('opcion-incorrecta');
+            botones[indiceCorrecto].classList.add('opcion-correcta');
+        }
+        document.getElementById(idExplicacion).style.display = 'block';
+    }
+</script>
+</body>
+</html>
