@@ -33,7 +33,7 @@ I build reliable software at the intersection of **applied mathematics, data pro
 * **Languages:** Python, SQL, C++ (Embedded/Arduino), Java, JavaScript
 * **Data, Math & Visualization:** Pandas, NumPy, Matplotlib, PyQtGraph, OpenGL, Scilab
 * **Desktop, Web & AI:** PyQt5/PyQt6, Flask, REST APIs, Google GenAI SDK, PyInstaller
-* ** Docker ** 
+* **Docker** 
 * **Hardware & Electronics:** ESP32, Serial/UART & BLE Telemetry, IMU/Magnetometer Sensor Fusion, Digital Logic (74-series TTL), EasyEDA
 
 ---
