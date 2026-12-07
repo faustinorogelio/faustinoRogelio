@@ -1,0 +1,1 @@
+[Socratic Academic Text Evaluator](./socraticEvaluator)
