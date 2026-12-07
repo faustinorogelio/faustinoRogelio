@@ -28,16 +28,17 @@ I build reliable software at the intersection of **applied mathematics, data pro
 
 ---
 
-### 🛠️ Technical Stack
+### Technical Stack
 
 * **Languages:** Python, SQL, C++ (Embedded/Arduino), Java, JavaScript
 * **Data, Math & Visualization:** Pandas, NumPy, Matplotlib, PyQtGraph, OpenGL, Scilab
 * **Desktop, Web & AI:** PyQt5/PyQt6, Flask, REST APIs, Google GenAI SDK, PyInstaller
+* ** Docker ** 
 * **Hardware & Electronics:** ESP32, Serial/UART & BLE Telemetry, IMU/Magnetometer Sensor Fusion, Digital Logic (74-series TTL), EasyEDA
 
 ---
 
-### 📐 Background & Highlights
+### Background & Highlights
 
 * **B.Eng. in Computer Systems Engineering** — *Instituto Tecnológico de Morelia (TecNM)*
 * **Technical Degree in Data Science & Information** — *CBTis No. 149 (Morelia, Michoacán)*
@@ -46,11 +47,11 @@ I build reliable software at the intersection of **applied mathematics, data pro
 
 ---
 
-### 💼 Open to Freelance & Collaboration
+### Open to Freelance & Collaboration
 
 I take on remote freelance projects and technical collaborations in:
 * **Custom Python Desktop GUIs & Real-Time Dashboards** (PyQt, PyQtGraph, Serial/ESP32/Arduino interfaces)
 * **Data Cleaning, Automation & Analytical Scripting** (Pandas, SQL, automated reporting)
 * **Backend APIs & Database-Driven Systems** (Flask, SQL, CRUD architectures)
 
-📫 **Reach out:** faustinosierrarogelioalejandro@gmail.com
+**Reach out:** faustinosierrarogelioalejandro@gmail.com
