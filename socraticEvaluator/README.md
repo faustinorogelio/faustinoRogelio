@@ -1,1 +1,1 @@
-[Socratic Academic Text Evaluator](./socraticEvaluator)
+*This project can already be used in the link that is in the principal file of this repository
