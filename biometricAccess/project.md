@@ -4,8 +4,27 @@
 
 An end-to-end cross-platform solution (**Web & Mobile**) designed to automate school administration, integrate real-time **IoT biometric access control**, and enforce in-person classroom attendance through a dynamic **Two-Factor Authentication (2FA)** system.
 
-🎥 **[Watch Video Demonstration](https://drive.google.com/file/d/1HZrOVW7hocR2damSHfd-TGdFiOarNuX1/view?usp=sharing)**
+* ** Database model: **
 
+* ![DB](./assets/DB.png)
+
+* ** Page images : **
+
+* ![1](./assets/1.png)
+
+* ![2](./assets/2.png)
+
+* ![3](./assets/3.png)
+
+* ![4](./assets/4.png) 
+
+* ![5](./assets/5.png)
+
+* ![6](./assets/6.png)
+
+* ![7](./assets/7.png)
+
+* ![8](./assets/8.png) 
 ---
 
 ### 👨‍💻 My Role: Tech Lead & Database Architect
