@@ -14,6 +14,7 @@ I build reliable software at the intersection of **applied mathematics, data pro
 * **Engineering highlights:** Implemented quaternion transformations, SLERP interpolation, and tilt-compensated yaw math in Python; decoupled serial I/O from GUI rendering threads to eliminate frame jitter and packaged the app as a standalone Windows executable.
 * **Stack:** `Python` · `PyQt5/PyQt6` · `OpenGL` · `PyQtGraph` · `PySerial` · `NumPy` · `ESP32 (C++/Arduino)` · `BLE`
 
+* ![Terrain Station](./assets/terrainStation.png)
 #### Biometric School Access & Attendance System
 *Project Coordinator & Software Architect*
 * **What it does:** End-to-end CRUD and access-control platform designed for school administration, combining code-based attendance tracking with fingerprint-only building entry.
@@ -25,6 +26,8 @@ I build reliable software at the intersection of **applied mathematics, data pro
 * **What it does:** Web application built for engineering students that evaluates academic writing accuracy, detects lexical repetition, and generates dynamic Socratic follow-up quizzes based on custom evaluation rules.
 * **Engineering highlights:** Integrated large language model inference with structured JSON rulebooks to deliver targeted pedagogical feedback rather than generic text generation.
 * **Stack:** `Python` · `Flask` · `Gemini API` · `JSON` · `HTML/CSS/JS`
+
+* **https://fundinvtec-production.up.railway.app/**
 
 ---
 
